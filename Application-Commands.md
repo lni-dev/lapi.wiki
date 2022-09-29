@@ -67,6 +67,7 @@ public class Main extends BaseCommand {
 * `InteractionCreateEvent` is the event corresponding to this interaction.
 * `SelectedOptions` contains the options the user selected when they executed the command.
 * `InteractionResponseBuilder` can be used to build a response for the user. If your method returns `true` this response will automatically be sent.
+<br>
 `onAutocomplete(...)` is called whenever a user is in the progress of filling your commands options, which have autocomplete enabled. It has the following arguments:
 * `InteractionCreateEvent` is the event corresponding to this interaction.
 * `SelectedOptions` contains the options the user selected and possibly already filled. `SelectedOptions.getFocused()` returns the option, the user is currently editing.
