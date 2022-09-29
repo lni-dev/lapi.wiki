@@ -37,6 +37,40 @@ public class YourCommand extends BaseCommand {
 `getScope()` must return the scope for your command, which can either be `CommandScope.GLOBAL` or `CommandScope.GUILD`. Global commands are enabled globally for all guilds and possibly direct messages of your bot. Guild commands can be [[enabled for each guild indivdually|Application Commands#Enabling guild commands for specific guilds]].
 <br>
 `create()` must return the template for your command. This template describes your command and can be created using a `ApplicationCommandBuilder`. For restrictions regarding Application Commands, you should read the [discord documentation](https://discord.com/developers/docs/interactions/application-commands#registering-a-command).
+<br><br>
+Next add the following listener methods:
+```java
+@Command
+public class Main extends BaseCommand {
+
+    //...
+
+    @Override
+    public boolean onInteract(@NotNull InteractionCreateEvent event, @NotNull SelectedOptions options, @NotNull InteractionResponseBuilder response) {
+        //code...
+        return true;
+    }
+
+    @Override
+    public boolean onAutocomplete(@NotNull InteractionCreateEvent event, @NotNull SelectedOptions options, @NotNull AutocompleteBuilder builder) {
+        //code...
+        return true;
+    }
+
+    @Override
+    public void onError(Throwable error) {
+        //manage / print error
+    }
+}
+```
+`onInteract(...)` is called whenever a user executed your command. It has the following arguments:
+* `InteractionCreateEvent` is the event corresponding to this interaction.
+* `SelectedOptions` contains the options the user selected when they executed the command.
+* `InteractionResponseBuilder` can be used to build a response for the user. If your method returns `true` this response will automatically be sent.
+`onAutocomplete(...)` is called whenever a user is in the progress of filling your commands options, which have autocomplete enabled. It has the following arguments:
+* `InteractionCreateEvent` is the event corresponding to this interaction.
+* `SelectedOptions` contains the options the user selected and possibly already filled. `SelectedOptions.getFocused()` returns the option, the user is currently editing.
+* `AutocompleteBuilder` can be used to build an autocomplete response for the user. If your method returns 'true' this reponse will automatically be sent.
 ### Enabling guild commands for specific guilds
 ### Adding an already existing Command
 ### Custom Command Provider
