@@ -19,6 +19,26 @@ public class YourCommand extends BaseCommand {
     //...
 }
 ```
+Now add the following methods:
+```java
+@Command
+public class YourCommand extends BaseCommand {
+    @Override
+    public @NotNull CommandScope getScope() {
+        //...
+    }
+
+    @Override
+    protected @Nullable ApplicationCommandTemplate create() {
+        //...
+    }
+}
+```
+`getScope()` must return the scope for your command, which can either be `CommandScope.GLOBAL` or `CommandScope.GUILD`. Global commands are enabled globally for all guilds and possibly direct messages of your bot. Guild commands can be [[enabled for each guild indivdually|Application Commands#Enabling guild commands for specific guilds]].
+<br>
+`create()` must return the template for your command. This template describes your command and can be created using a `ApplicationCommandBuilder`. For restrictions regarding Application Commands, you should read the [discord documentation](https://discord.com/developers/docs/interactions/application-commands#registering-a-command).
+### Enabling guild commands for specific guilds
+### Adding an already existing Command
 ### Custom Command Provider
 
 ## Manually
