@@ -1,3 +1,3 @@
 # LApi
 ## [Getting Started](https://github.com/lni-dev/lapi#getting-started) 
-## [[Application Commands|Commands]]
+## [[Application Commands|Application Commands]]
