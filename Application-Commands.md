@@ -71,7 +71,9 @@ public class Main extends BaseCommand {
 `onAutocomplete(...)` is called whenever a user is in the progress of filling your commands options, which have autocomplete enabled. It has the following arguments:
 * `InteractionCreateEvent` is the event corresponding to this interaction.
 * `SelectedOptions` contains the options the user selected and possibly already filled. `SelectedOptions.getFocused()` returns the option, the user is currently editing.
-* `AutocompleteBuilder` can be used to build an autocomplete response for the user. If your method returns 'true' this reponse will automatically be sent.
+* `AutocompleteBuilder` can be used to build an autocomplete response for the user. If your method returns 'true' this reponse will automatically be sent.<br>
+
+`onError(Throwable error)` is called when any problem with your command occurs. This method should not throw anything.
 ### Enabling guild commands for specific guilds
 ### Adding an already existing Command
 ### Custom Command Provider
